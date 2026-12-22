@@ -1,0 +1,25 @@
+{
+  "id": "PROBE",
+  "name": "Logic Probe",
+  "category": "Display",
+  "description": "Shows signal state with color indicator",
+  "pins": {
+    "inputs": [
+      { "x": -25, "y": 0, "label": "IN" }
+    ],
+    "outputs": []
+  },
+  "logic": {
+    "state": {
+      "value": false
+    },
+    "code": "state.value = inputs[0].getValue();"
+  },
+  "rendering": {
+    "type": "gate",
+    "shape": "circle",
+    "width": 40,
+    "height": 40,
+    "customRender": "// Draw value text (content only)\nctx.fillStyle = '#fff';\nctx.font = 'bold 10px monospace';\nctx.textAlign = 'center';\nctx.textBaseline = 'middle';\nctx.fillText(state.value ? '1' : '0', x, y);"
+  }
+}
